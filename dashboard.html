@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace Dashboard — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="demo-state.js"></script>
+  <script src="sidebar.js"></script>
+</head>
+<body class="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-5">
+
+  <!-- Deep-Navy Sidebar -->
+  <aside id="app-sidebar" class="w-full lg:w-64 bg-[#16243B] text-white rounded-[32px] p-5 flex flex-col justify-between shrink-0 bento-shadow"></aside>
+
+  <!-- Main Ice-Blue Bento Canvas -->
+  <main class="flex-1 bg-[#F3F7FD] rounded-[36px] p-6 md:p-8 bento-shadow flex flex-col justify-between gap-6 border border-white/80">
+    
+    <!-- Top Section -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      
+      <!-- Left 7 Cols -->
+      <div class="xl:col-span-7 space-y-6">
+        <div class="flex items-start justify-between">
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0B192C]">
+            Let’s start<br>strong!
+          </h1>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#E3ECFA] text-xs font-semibold text-[#1E3A8A]">
+            LiveKit Room #104
+          </span>
+        </div>
+
+        <!-- Goal / Autonomy Progress Card -->
+        <div class="bg-[#E6EEF9] rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="font-bold text-base text-[#0B192C]">88% autonomous AI resolution</p>
+              <p class="text-xs text-slate-500 mt-0.5">2,340 of 2,650 calls resolved without human intervention</p>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-[#2563EB] text-white flex items-center justify-center shadow-sm shadow-blue-600/30">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M11.983 1.907a.75.75 0 00-1.292-.657l-8.5 9.5A.75.75 0 002.75 12h6.572l-1.305 6.093a.75.75 0 001.292.657l8.5-9.5A.75.75 0 0017.25 8h-6.572l1.305-6.093z"/></svg>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="flex-1 h-4 bg-white rounded-full p-0.5 overflow-hidden">
+              <div class="h-full w-[88%] bg-gradient-to-r from-[#2563EB] to-[#38BDF8] rounded-full"></div>
+            </div>
+            <span class="text-xs font-bold text-[#0B192C]">2,340<span class="text-slate-400 font-normal">/2,650</span></span>
+          </div>
+        </div>
+
+        <!-- 5 Circular Category Quick Actions -->
+        <div class="grid grid-cols-5 gap-3 text-center">
+          <a href="voice-room.html" class="bg-[#E6EEF9] hover:bg-white rounded-3xl py-4 px-2 flex flex-col items-center gap-2.5 transition">
+            <span class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#2563EB] shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+            </span>
+            <span class="text-xs font-semibold text-slate-700">Voice</span>
+          </a>
+
+          <a href="approvals.html" class="bg-[#E6EEF9] hover:bg-white rounded-3xl py-4 px-2 flex flex-col items-center gap-2.5 transition">
+            <span class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#2563EB] shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <span class="text-xs font-semibold text-slate-700">Approve</span>
+          </a>
+
+          <a href="operator.html" class="bg-[#E6EEF9] hover:bg-white rounded-3xl py-4 px-2 flex flex-col items-center gap-2.5 transition">
+            <span class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#2563EB] shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+            </span>
+            <span class="text-xs font-semibold text-slate-700">Handoff</span>
+          </a>
+
+          <a href="history.html" class="bg-[#E6EEF9] hover:bg-white rounded-3xl py-4 px-2 flex flex-col items-center gap-2.5 transition">
+            <span class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#2563EB] shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            </span>
+            <span class="text-xs font-semibold text-slate-700">Transcripts</span>
+          </a>
+
+          <a href="settings.html" class="bg-[#E6EEF9] hover:bg-white rounded-3xl py-4 px-2 flex flex-col items-center gap-2.5 transition">
+            <span class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#2563EB] shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+            </span>
+            <span class="text-xs font-semibold text-slate-700">Policies</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Floating Sky-Blue AI Chatbot & HITL Status Panel -->
+      <div class="xl:col-span-5 bg-gradient-to-b from-[#D7E6FD] via-[#E8EFFB] to-[#E2EAF7] rounded-[32px] p-5 flex flex-col justify-between space-y-4 border border-white/70">
+        <div class="flex justify-center">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#2563EB] text-white text-xs font-semibold shadow-sm shadow-blue-600/25">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6z"/></svg>
+            AI Chatbot
+          </span>
+        </div>
+
+        <div id="chat-feed" class="space-y-3 text-xs max-h-64 overflow-y-auto pr-1"></div>
+
+        <!-- Bottom Input Pill -->
+        <div class="bg-white rounded-full px-4 py-2.5 flex items-center gap-2 shadow-sm">
+          <input id="dash-input" type="text" placeholder="Type something..." onkeydown="if(event.key==='Enter') postDashMsg()"
+                 class="flex-1 text-xs text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent" />
+          <a href="voice-room.html" title="Switch to Voice Room" class="text-slate-400 hover:text-[#2563EB] transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Summary Row -->
+    <div class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-lg text-[#0B192C]">Summary</h2>
+        <div class="flex gap-1 bg-[#E6EEF9] p-1 rounded-full text-xs font-medium">
+          <button onclick="setRange(this, '1,920', '9.1s', '148ms')" class="range-btn px-3 py-1 rounded-full text-slate-500">Daily</button>
+          <button onclick="setRange(this, '2,340', '8.4s', '142ms')" class="range-btn px-3 py-1 rounded-full bg-white text-[#0B192C] font-semibold shadow-sm">Weekly</button>
+          <button onclick="setRange(this, '9,810', '7.9s', '139ms')" class="range-btn px-3 py-1 rounded-full text-slate-500">Monthly</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[#E6EEF9] rounded-3xl p-5 flex items-center justify-between">
+          <div class="w-16 h-16 rounded-full border-[6px] border-[#2563EB] border-r-blue-200 flex items-center justify-center font-bold text-xs text-[#0B192C]">
+            88%
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <p class="font-semibold text-[#0B192C]"><span class="text-[#2563EB] mr-1">●</span>AI Resolved: <span id="stat-calls">2,340</span></p>
+            <p class="font-semibold text-slate-600"><span class="text-blue-300 mr-1">●</span>Human Review: 310</p>
+          </div>
+        </div>
+
+        <div class="bg-[#E6EEF9] rounded-3xl p-5 flex items-end justify-between">
+          <div>
+            <p class="text-xs text-slate-500">Avg Sign-Off</p>
+            <p id="stat-time" class="text-2xl font-extrabold text-[#0B192C] mt-1">8.4s</p>
+          </div>
+          <div class="flex items-end gap-1.5 h-14">
+            <div class="w-1.5 h-6 bg-blue-300 rounded-full"></div>
+            <div class="w-1.5 h-10 bg-blue-300 rounded-full"></div>
+            <div class="w-1.5 h-14 bg-[#0B192C] rounded-full"></div>
+            <div class="w-1.5 h-8 bg-blue-300 rounded-full"></div>
+            <div class="w-1.5 h-11 bg-[#2563EB] rounded-full"></div>
+          </div>
+        </div>
+
+        <div class="bg-[#16243B] text-white rounded-3xl p-5 flex flex-col justify-between">
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-blue-200/80">WebRTC Edge</span>
+            <svg class="w-6 h-4 text-[#38BDF8]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 36 16"><path d="M1 12 C 8 2, 14 14, 21 5 C 26 0, 30 10, 35 4"/></svg>
+          </div>
+          <div>
+            <p class="text-xs text-blue-200/70">Audio Latency</p>
+            <p id="stat-lat" class="text-2xl font-extrabold mt-0.5">142ms</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function renderDashChat() {
+      const state = getAppState();
+      const feed = document.getElementById('chat-feed');
+
+      feed.innerHTML = state.messages.map(m => m.sender === 'user'
+        ? `<div class="flex flex-col items-end">
+             <div class="bg-white/90 rounded-2xl px-4 py-2.5 max-w-[85%] shadow-sm text-slate-800">${m.text}</div>
+             <span class="text-[10px] text-slate-400 mt-1">${m.time}</span>
+           </div>`
+        : `<div class="bg-white rounded-2xl p-3.5 shadow-sm space-y-2.5 max-w-[92%]">
+             <p class="text-slate-800 leading-relaxed">${m.text}</p>
+             <div class="grid grid-cols-2 gap-2">
+               <div class="bg-[#F3F7FD] rounded-xl p-2.5 flex items-center justify-between">
+                 <div><p class="text-[10px] text-slate-400">Refund</p><p class="font-bold text-slate-900">$120.00</p></div>
+                 <span class="w-4 h-4 rounded-full border-2 ${state.refundStatus === 'approved' ? 'border-emerald-500 bg-emerald-500' : 'border-[#2563EB]'}"></span>
+               </div>
+               <a href="operator.html" class="bg-[#F3F7FD] hover:bg-blue-50 rounded-xl p-2.5 flex items-center justify-between transition">
+                 <div><p class="text-[10px] text-slate-400">HITL Gate</p><p class="font-bold uppercase text-[#2563EB]">${state.refundStatus}</p></div>
+               </a>
+             </div>
+           </div>`
+      ).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function postDashMsg() {
+      const inp = document.getElementById('dash-input');
+      if (!inp.value.trim()) return;
+      const state = getAppState();
+      state.messages.push({ sender: 'user', text: inp.value.trim(), time: 'Just now' });
+      saveAppState(state);
+      inp.value = '';
+      renderDashChat();
+    }
+
+    function setRange(btn, calls, time, lat) {
+      document.querySelectorAll('.range-btn').forEach(b => {
+        b.className = 'range-btn px-3 py-1 rounded-full text-slate-500';
+      });
+      btn.className = 'range-btn px-3 py-1 rounded-full bg-white text-[#0B192C] font-semibold shadow-sm';
+      document.getElementById('stat-calls').innerText = calls;
+      document.getElementById('stat-time').innerText = time;
+      document.getElementById('stat-lat').innerText = lat;
+    }
+
+    renderSidebar('dashboard');
+    renderDashChat();
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg-outer: #DCE5F2;
+  --bg-canvas: #F3F7FD;
+  --bg-card: #E6EEF9;
+  --bg-sidebar: #16243B;
+  --bg-sidebar-card: #1F3252;
+  --hero-ice: #EBF2FF;
+  --navy: #0B192C;
+  --accent-blue: #2563EB;
+  --accent-soft: #DBEAFE;
+  --ink: #0F172A;
+  --muted: #64748B;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-outer);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+code, pre, .mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.bento-shadow {
+  box-shadow: 0 22px 50px -15px rgba(15, 23, 42, 0.12);
+}
+
+.floating-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -10px rgba(11, 25, 44, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid var(--accent-blue);
+  animation: pulseRing 2s infinite;
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="demo-state.js"></script>
+  <script src="sidebar.js"></script>
+</head>
+<body class="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-5">
+
+  <!-- Unified Deep-Navy Sidebar -->
+  <aside id="app-sidebar" class="w-full lg:w-64 bg-[#16243B] text-white rounded-[32px] p-5 flex flex-col justify-between shrink-0 bento-shadow"></aside>
+
+  <!-- Main Ice-Blue Profile Canvas -->
+  <main class="flex-1 bg-[#F3F7FD] rounded-[36px] p-6 md:p-8 bento-shadow space-y-6 border border-white/80">
+    
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B192C]">Account & Operator Profile</h1>
+        <p class="text-xs text-slate-500 mt-1">Manage your LiveKit participant identity, escalation availability, and session credentials.</p>
+      </div>
+      <button onclick="logoutUser()" class="px-5 py-2.5 rounded-full bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold transition">
+        Log Out
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left 5 Cols: Identity Hero Card -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-white rounded-[32px] p-6 shadow-sm border border-blue-100 text-center space-y-4">
+          <div id="prof-initials" class="w-20 h-20 rounded-full bg-gradient-to-br from-[#16243B] to-[#2563EB] text-white flex items-center justify-center text-2xl font-extrabold mx-auto shadow-md">
+            AS
+          </div>
+          <div>
+            <h2 id="prof-display-name" class="text-xl font-extrabold text-[#0B192C]">Abhijeet Suryavanshi</h2>
+            <p id="prof-display-role" class="text-xs font-semibold text-[#2563EB] mt-0.5">Operator Supervisor</p>
+            <p class="text-xs text-slate-400 mt-1">Pune, Maharashtra • LiveKit Identity: <span class="mono text-slate-600">op_abhijeet</span></p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-600">Operator Queue Status</span>
+            <button id="avail-btn" onclick="toggleAvailability()" class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">
+              ● Online & Receiving
+            </button>
+          </div>
+        </div>
+
+        <!-- Operator Performance Summary -->
+        <div class="bg-[#16243B] text-white rounded-[32px] p-6 space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-blue-200/70">Your HITL Shift Stats</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-[#1F3252] p-4 rounded-2xl">
+              <p class="text-[11px] text-blue-200/70">Approvals Signed</p>
+              <p class="text-2xl font-extrabold mt-1">148</p>
+            </div>
+            <div class="bg-[#1F3252] p-4 rounded-2xl">
+              <p class="text-[11px] text-blue-200/70">Voice Handoffs</p>
+              <p class="text-2xl font-extrabold text-[#38BDF8] mt-1">23</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 7 Cols: Editable Profile Form -->
+      <div class="lg:col-span-7 bg-white rounded-[32px] p-6 md:p-8 shadow-sm border border-blue-100 flex flex-col justify-between space-y-5">
+        <div class="space-y-5">
+          <h2 class="font-bold text-base border-b border-slate-100 pb-3 text-[#0B192C]">Personal & Workspace Details</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 block">Full Name</label>
+              <input id="edit-name" type="text" value="Abhijeet Suryavanshi"
+                     class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#2563EB]" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 block">Email Address</label>
+              <input id="edit-email" type="email" value="abhijeet@relayvoice.ai"
+                     class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-[#2563EB]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 block">Assigned Role</label>
+              <select id="edit-role" class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-2.5 text-xs font-semibold text-[#0B192C]">
+                <option value="Operator Supervisor">Operator Supervisor</option>
+                <option value="AI Systems Engineer">AI Systems Engineer</option>
+                <option value="End-User Caller">End-User Caller</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 block">Preferred LiveKit Edge</label>
+              <select class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-2.5 text-xs font-semibold text-[#0B192C]">
+                <option>ap-south-1 (Mumbai / Pune)</option>
+                <option>ap-southeast-1 (Singapore)</option>
+                <option>us-west-2 (Oregon)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-700 block">LiveKit Participant API Key (Read-Only Demo)</label>
+            <input type="text" readonly value="LK_LIVE_98a4f2c1e0b74d3a91c5"
+                   class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-2.5 text-xs mono text-slate-500" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+          <button id="save-prof-btn" onclick="saveProfile()" class="px-6 py-2.5 rounded-full bg-[#16243B] hover:bg-blue-950 text-white text-xs font-bold transition">
+            Save Profile Changes
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    renderSidebar('profile');
+
+    const savedProf = JSON.parse(localStorage.getItem('lk_user_profile') || 'null');
+    if (savedProf) {
+      document.getElementById('prof-display-name').innerText = savedProf.name;
+      document.getElementById('prof-display-role').innerText = savedProf.role;
+      document.getElementById('edit-name').value = savedProf.name;
+      document.getElementById('edit-email').value = savedProf.email;
+      document.getElementById('edit-role').value = savedProf.role;
+      document.getElementById('prof-initials').innerText = savedProf.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    let isOnline = true;
+    function toggleAvailability() {
+      isOnline = !isOnline;
+      const btn = document.getElementById('avail-btn');
+      btn.innerText = isOnline ? '● Online & Receiving' : '○ Away (Paused)';
+      btn.className = isOnline
+        ? 'px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold'
+        : 'px-3.5 py-1 rounded-full bg-slate-100 text-slate-600 font-bold';
+    }
+
+    function saveProfile() {
+      const updated = {
+        name: document.getElementById('edit-name').value,
+        email: document.getElementById('edit-email').value,
+        role: document.getElementById('edit-role').value
+      };
+      localStorage.setItem('lk_user_profile', JSON.stringify(updated));
+      document.getElementById('prof-display-name').innerText = updated.name;
+      document.getElementById('prof-display-role').innerText = updated.role;
+      document.getElementById('prof-initials').innerText = updated.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+
+      const btn = document.getElementById('save-prof-btn');
+      btn.innerText = 'Profile Updated';
+      btn.className = 'px-6 py-2.5 rounded-full bg-[#2563EB] text-white text-xs font-bold transition';
+      setTimeout(() => {
+        btn.innerText = 'Save Profile Changes';
+        btn.className = 'px-6 py-2.5 rounded-full bg-[#16243B] hover:bg-blue-950 text-white text-xs font-bold transition';
+      }, 1600);
+    }
+  </script>
+</body>
+</html>

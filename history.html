@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session History — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-5">
+
+  <aside id="app-sidebar" class="w-full lg:w-64 bg-[#16243B] text-white rounded-[32px] p-5 flex flex-col justify-between shrink-0 bento-shadow"></aside>
+
+  <main class="flex-1 bg-[#F3F7FD] rounded-[36px] p-6 md:p-8 bento-shadow flex flex-col gap-6 border border-white/80">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B192C]">Session History & Replay</h1>
+        <p class="text-xs text-slate-500 mt-1">Select any recorded LiveKit room to inspect timestamps, tool executions, and audio waveforms.</p>
+      </div>
+      <input id="search-logs" type="text" placeholder="Search room ID or intent..." onkeyup="filterTable()"
+             class="bg-white border border-blue-100 rounded-full px-4 py-2 text-xs w-64 focus:outline-none focus:border-[#2563EB]" />
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 flex-1">
+      <div class="xl:col-span-7 bg-white rounded-3xl overflow-hidden shadow-sm border border-blue-100">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#E6EEF9] text-slate-600 uppercase tracking-wider">
+            <tr>
+              <th class="py-3.5 px-5">Room ID</th>
+              <th class="py-3.5 px-4">Intent</th>
+              <th class="py-3.5 px-4">Outcome</th>
+              <th class="py-3.5 px-4">Duration</th>
+            </tr>
+          </thead>
+          <tbody id="log-tbody" class="divide-y divide-slate-100">
+            <tr onclick="loadReplay('room_104')" class="bg-[#EBF2FF]/70 hover:bg-[#EBF2FF] cursor-pointer transition">
+              <td class="py-4 px-5 font-bold mono text-[#0B192C]">room_104</td>
+              <td class="py-4 px-4 text-slate-700">Damaged item refund ($120)</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-blue-100 text-[#2563EB] font-bold text-[10px]">HITL Approved</span></td>
+              <td class="py-4 px-4 text-slate-500 mono">03:45</td>
+            </tr>
+            <tr onclick="loadReplay('room_103')" class="hover:bg-blue-50/40 cursor-pointer transition">
+              <td class="py-4 px-5 font-bold mono text-[#0B192C]">room_103</td>
+              <td class="py-4 px-4 text-slate-700">Delivery ETA inquiry</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Autonomous AI</span></td>
+              <td class="py-4 px-4 text-slate-500 mono">01:18</td>
+            </tr>
+            <tr onclick="loadReplay('room_102')" class="hover:bg-blue-50/40 cursor-pointer transition">
+              <td class="py-4 px-5 font-bold mono text-[#0B192C]">room_102</td>
+              <td class="py-4 px-4 text-slate-700">Enterprise plan cancellation</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-[10px]">Voice Takeover</span></td>
+              <td class="py-4 px-4 text-slate-500 mono">05:12</td>
+            </tr>
+            <tr onclick="loadReplay('room_101')" class="hover:bg-blue-50/40 cursor-pointer transition">
+              <td class="py-4 px-5 font-bold mono text-[#0B192C]">room_101</td>
+              <td class="py-4 px-4 text-slate-700">Invoice PDF resend</td>
+              <td class="py-4 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Autonomous AI</span></td>
+              <td class="py-4 px-4 text-slate-500 mono">00:54</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="xl:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-blue-100 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 id="replay-title" class="font-extrabold text-base mono text-[#0B192C]">room_104 Audit Timeline</h2>
+            <span id="replay-badge" class="text-[11px] font-bold text-[#2563EB]">8.4s Sign-Off</span>
+          </div>
+
+          <div id="replay-events" class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-[#F3F7FD]">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block mb-1">00:14 • Caller (STT)</span>
+              "My order ORD-8841 arrived with a cracked casing. Can I get a refund of $120?"
+            </div>
+            <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
+              <span class="text-[10px] font-bold uppercase text-[#2563EB] block mb-1">00:29 • HITL Gate Triggered</span>
+              Paused <code class="font-bold">process_refund($120)</code>. Approved by <strong>operator_admin</strong> in 8.4 seconds.
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#EBF2FF]">
+              <span class="text-[10px] font-bold uppercase text-blue-800 block mb-1">00:38 • AI Agent (TTS)</span>
+              "Your $120.00 refund for order ORD-8841 has been authorized and processed."
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#16243B] text-white rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">Mixed Room Audio Track</span>
+            <span id="scrubber-time" class="mono text-blue-200/70">00:38 / 03:45</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="play-btn" onclick="togglePlay()" class="w-9 h-9 rounded-full bg-[#2563EB] text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+            </button>
+            <div class="flex-1 flex items-center gap-1 h-7">
+              <div class="w-1 h-3 bg-[#38BDF8] rounded-full"></div>
+              <div class="w-1 h-6 bg-[#38BDF8] rounded-full"></div>
+              <div class="w-1 h-4 bg-[#38BDF8] rounded-full"></div>
+              <div class="w-1 h-7 bg-[#38BDF8] rounded-full"></div>
+              <div class="w-1 h-5 bg-blue-900 rounded-full"></div>
+              <div class="w-1 h-3 bg-blue-900 rounded-full"></div>
+              <div class="w-1 h-6 bg-blue-900 rounded-full"></div>
+              <div class="w-1 h-4 bg-blue-900 rounded-full"></div>
+              <div class="w-1 h-7 bg-blue-900 rounded-full"></div>
+              <div class="w-1 h-3 bg-blue-900 rounded-full"></div>
+              <div class="w-1 h-5 bg-blue-900 rounded-full"></div>
+              <div class="w-1 h-4 bg-blue-900 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-state.js"></script>
+  <script src="sidebar.js"></script>
+  <script>
+    renderSidebar('history');
+    const REPLAY_DATA = {
+      room_104: {
+        badge: '8.4s Sign-Off',
+        duration: '03:45',
+        events: [
+          { tag: '00:14 • Caller (STT)', cls: 'bg-[#F3F7FD]', text: '"My order ORD-8841 arrived with a cracked casing. Can I get a refund of $120?"' },
+          { tag: '00:29 • HITL Gate Triggered', cls: 'bg-blue-50 border border-blue-200', text: 'Paused process_refund($120). Approved by operator_admin in 8.4 seconds.' },
+          { tag: '00:38 • AI Agent (TTS)', cls: 'bg-[#EBF2FF]', text: '"Your $120.00 refund for order ORD-8841 has been authorized and processed."' }
+        ]
+      },
+      room_103: {
+        badge: '100% Autonomous',
+        duration: '01:18',
+        events: [
+          { tag: '00:08 • Caller (STT)', cls: 'bg-[#F3F7FD]', text: '"Where is my package for order ORD-8810?"' },
+          { tag: '00:12 • Tool Executed', cls: 'bg-emerald-50 border border-emerald-200', text: 'Executed get_order_status("ORD-8810") automatically (Low Risk).' },
+          { tag: '00:16 • AI Agent (TTS)', cls: 'bg-[#EBF2FF]', text: '"Your order is out for delivery in Pune and will arrive today by 6 PM."' }
+        ]
+      },
+      room_102: {
+        badge: 'Voice Takeover',
+        duration: '05:12',
+        events: [
+          { tag: '00:22 • Caller (STT)', cls: 'bg-[#F3F7FD]', text: '"We need to cancel our annual team seats immediately."' },
+          { tag: '00:35 • Warm Handoff', cls: 'bg-sky-50 border border-sky-200', text: 'Operator unmuted microphone and muted AI TTS for 4m 15s retention call.' }
+        ]
+      },
+      room_101: {
+        badge: '100% Autonomous',
+        duration: '00:54',
+        events: [
+          { tag: '00:05 • Caller (STT)', cls: 'bg-[#F3F7FD]', text: '"Can you resend my GST invoice for last month?"' },
+          { tag: '00:11 • AI Agent (TTS)', cls: 'bg-[#EBF2FF]', text: '"Done! I have emailed the PDF invoice to your registered address."' }
+        ]
+      }
+    };
+    function loadReplay(id) {
+      const data = REPLAY_DATA[id];
+      document.getElementById('replay-title').innerText = `${id} Audit Timeline`;
+      document.getElementById('replay-badge').innerText = data.badge;
+      document.getElementById('scrubber-time').innerText = `00:15 / ${data.duration}`;
+      document.getElementById('replay-events').innerHTML = data.events.map(e =>
+        `<div class="p-3.5 rounded-2xl ${e.cls}">
+           <span class="text-[10px] font-bold uppercase text-slate-500 block mb-1">${e.tag}</span>
+           ${e.text}
+         </div>`
+      ).join('');
+    }
+    let playing = false;
+    function togglePlay() {
+      playing = !playing;
+      document.getElementById('play-btn').innerHTML = playing
+        ? '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zm7 0a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/></svg>'
+        : '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>';
+    }
+    function filterTable() {
+      const q = document.getElementById('search-logs').value.toLowerCase();
+      document.querySelectorAll('#log-tbody tr').forEach(tr => {
+        tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

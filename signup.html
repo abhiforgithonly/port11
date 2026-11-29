@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="bg-white text-[#0B192C] min-h-screen flex flex-col justify-between">
+
+  <!-- Top Minimal Header -->
+  <header class="max-w-7xl w-full mx-auto px-6 md:px-10 py-6 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#60A5FA] flex items-center justify-center text-white shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+      </span>
+      <span class="font-bold text-xl tracking-tight">RelayVoice</span>
+    </a>
+    <a href="index.html" class="text-xs font-semibold text-[#2563EB] hover:underline">
+      Already have an account? Sign in →
+    </a>
+  </header>
+
+  <!-- Main Split Registration Container -->
+  <main class="max-w-6xl w-full mx-auto px-4 pb-12 flex-1 flex items-center">
+    <div class="w-full bg-[#EBF2FF] rounded-[40px] p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- Left 5 Cols: Value Highlights -->
+      <div class="lg:col-span-5 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#2563EB] text-xs font-bold shadow-sm">
+          Free Sandbox Workspace
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-[1.12] text-[#0B192C]">
+          Deploy safe voice AI with human guardrails
+        </h1>
+        <ul class="space-y-3 text-xs text-slate-600">
+          <li class="flex items-center gap-2.5 bg-white/75 p-3 rounded-2xl">
+            <span class="w-6 h-6 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold shrink-0">1</span>
+            <span>Sub-200ms LiveKit WebRTC voice rooms out of the box</span>
+          </li>
+          <li class="flex items-center gap-2.5 bg-white/75 p-3 rounded-2xl">
+            <span class="w-6 h-6 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold shrink-0">2</span>
+            <span>Pause sensitive RPC tool calls for instant operator sign-off</span>
+          </li>
+          <li class="flex items-center gap-2.5 bg-white/75 p-3 rounded-2xl">
+            <span class="w-6 h-6 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold shrink-0">3</span>
+            <span>Live silent-listen, AI whisper, and warm voice takeover</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right 7 Cols: Sign Up Card -->
+      <div class="lg:col-span-7">
+        <form onsubmit="handleSignup(event)" class="bg-white rounded-[32px] p-8 sm:p-10 shadow-xl shadow-blue-950/5 border border-white space-y-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-[#0B192C]">Create your account</h2>
+            <p class="text-xs text-slate-500 mt-1">Set up your profile to access the LiveKit HITL workspace.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 block">Full Name</label>
+              <input id="reg-name" type="text" required value="Abhijeet Suryavanshi"
+                     class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 block">Organization / Project</label>
+              <input id="reg-org" type="text" required value="RelayVoice AI Labs"
+                     class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-700 block">Work Email</label>
+            <input id="reg-email" type="email" required value="abhijeet@relayvoice.ai"
+                   class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 block">Password</label>
+              <input type="password" required value="••••••••••••"
+                     class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#2563EB]" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700 block">Primary Role</label>
+              <select id="reg-role" class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-4 py-3 text-xs font-semibold text-[#0B192C]">
+                <option value="Operator Supervisor">Operator Supervisor</option>
+                <option value="AI Systems Engineer">AI Systems Engineer</option>
+                <option value="End-User Caller">End-User Caller</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold transition shadow-md shadow-blue-600/20 mt-2">
+            Create Workspace Account →
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function handleSignup(e) {
+      e.preventDefault();
+      const profile = {
+        name: document.getElementById('reg-name').value,
+        email: document.getElementById('reg-email').value,
+        org: document.getElementById('reg-org').value,
+        role: document.getElementById('reg-role').value,
+        location: 'Pune, Maharashtra'
+      };
+      localStorage.setItem('lk_user_profile', JSON.stringify(profile));
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>

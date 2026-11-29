@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Approval Queue — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-5">
+
+  <aside id="app-sidebar" class="w-full lg:w-64 bg-[#16243B] text-white rounded-[32px] p-5 flex flex-col justify-between shrink-0 bento-shadow"></aside>
+
+  <main class="flex-1 bg-[#F3F7FD] rounded-[36px] p-6 md:p-8 bento-shadow space-y-6 border border-white/80">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B192C]">Tool Approval Queue</h1>
+        <p class="text-xs text-slate-500 mt-1">Inspect arguments, confidence scores, and customer context before unblocking agent tool calls.</p>
+      </div>
+      <div class="flex items-center gap-2 bg-[#E6EEF9] p-1 rounded-full text-xs font-semibold">
+        <button onclick="filterCards('all', this)" class="f-btn px-4 py-1.5 rounded-full bg-white text-[#0B192C] shadow-sm">All Requests (3)</button>
+        <button onclick="filterCards('high', this)" class="f-btn px-4 py-1.5 rounded-full text-slate-500">High Risk (2)</button>
+      </div>
+    </div>
+
+    <div id="cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div data-risk="high" class="bg-white rounded-[28px] p-6 shadow-sm border border-blue-100 flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-blue-100 text-[#2563EB] text-[11px] font-bold">High Risk • $120.00</span>
+            <span class="text-xs text-slate-400 mono">Room #104</span>
+          </div>
+          <h2 class="font-bold text-base mono text-[#0B192C]">process_refund()</h2>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Customer reported damaged packaging on order <strong class="text-slate-800">ORD-8841</strong>. Verified delivery photo uploaded.
+          </p>
+          <pre class="bg-[#F3F7FD] border border-blue-100 p-3.5 rounded-2xl text-[11px] text-slate-800 overflow-x-auto">{
+  "order_id": "ORD-8841",
+  "amount": 120.00,
+  "method": "original_payment"
+}</pre>
+        </div>
+        <div id="card-1-actions" class="grid grid-cols-2 gap-2.5 pt-2">
+          <button onclick="resolveCard1('approved')" class="py-2.5 rounded-full bg-[#16243B] hover:bg-blue-950 text-white text-xs font-bold transition">Approve</button>
+          <button onclick="resolveCard1('rejected')" class="py-2.5 rounded-full bg-[#E6EEF9] hover:bg-rose-100 hover:text-rose-700 text-slate-700 text-xs font-bold transition">Decline</button>
+        </div>
+      </div>
+
+      <div data-risk="high" class="bg-white rounded-[28px] p-6 shadow-sm border border-blue-100 flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">Identity Gate</span>
+            <span class="text-xs text-slate-400 mono">Room #107</span>
+          </div>
+          <h2 class="font-bold text-base mono text-[#0B192C]">update_account_email()</h2>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Caller requested primary recovery email change after passing 2 of 3 voice security questions.
+          </p>
+          <pre class="bg-[#F3F7FD] border border-blue-100 p-3.5 rounded-2xl text-[11px] text-slate-800 overflow-x-auto">{
+  "user_id": "USR-9012",
+  "new_email": "r.sharma@domain.in",
+  "confidence": 0.89
+}</pre>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button onclick="markCardDone(this, 'Approved')" class="py-2.5 rounded-full bg-[#16243B] hover:bg-blue-950 text-white text-xs font-bold transition">Approve</button>
+          <button onclick="markCardDone(this, 'Declined')" class="py-2.5 rounded-full bg-[#E6EEF9] hover:bg-rose-100 hover:text-rose-700 text-slate-700 text-xs font-bold transition">Decline</button>
+        </div>
+      </div>
+
+      <div data-risk="medium" class="bg-white rounded-[28px] p-6 shadow-sm border border-blue-100 flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">Retention Policy</span>
+            <span class="text-xs text-slate-400 mono">Room #109</span>
+          </div>
+          <h2 class="font-bold text-base mono text-[#0B192C]">apply_loyalty_credit()</h2>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Agent proposed a $35 goodwill credit following a 48-hour courier delay in Pune hub.
+          </p>
+          <pre class="bg-[#F3F7FD] border border-blue-100 p-3.5 rounded-2xl text-[11px] text-slate-800 overflow-x-auto">{
+  "account_tier": "Pro_Annual",
+  "credit_usd": 35.00,
+  "code": "DELAY_35"
+}</pre>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button onclick="markCardDone(this, 'Approved')" class="py-2.5 rounded-full bg-[#16243B] hover:bg-blue-950 text-white text-xs font-bold transition">Approve</button>
+          <button onclick="markCardDone(this, 'Declined')" class="py-2.5 rounded-full bg-[#E6EEF9] hover:bg-rose-100 hover:text-rose-700 text-slate-700 text-xs font-bold transition">Decline</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-state.js"></script>
+  <script src="sidebar.js"></script>
+  <script>
+    renderSidebar('approvals');
+    function resolveCard1(decision) {
+      const state = getAppState();
+      state.refundStatus = decision;
+      saveAppState(state);
+      renderSidebar('approvals');
+      document.getElementById('card-1-actions').innerHTML = `<div class="col-span-2 py-2.5 rounded-full text-center text-xs font-bold ${decision === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+        Status: ${decision.toUpperCase()} (Synced to Room #104)
+      </div>`;
+    }
+    function markCardDone(btn, label) {
+      btn.parentElement.innerHTML = `<div class="col-span-2 py-2.5 rounded-full text-center text-xs font-bold ${label === 'Approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+        Status: ${label.toUpperCase()}
+      </div>`;
+    }
+    function filterCards(risk, btn) {
+      document.querySelectorAll('.f-btn').forEach(b => b.className = 'f-btn px-4 py-1.5 rounded-full text-slate-500');
+      btn.className = 'f-btn px-4 py-1.5 rounded-full bg-white text-[#0B192C] shadow-sm';
+      document.querySelectorAll('#cards-grid > div').forEach(card => {
+        card.style.display = (risk === 'all' || card.dataset.risk === risk) ? 'flex' : 'none';
+      });
+    }
+    const initState = getAppState();
+    if (initState.refundStatus !== 'pending') resolveCard1(initState.refundStatus);
+  </script>
+</body>
+</html>

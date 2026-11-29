@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayVoice — Product Overview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="bg-white text-[#0B192C]">
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto px-6 md:px-10 py-6 flex items-center justify-between">
+    <a href="overview.html" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#60A5FA] flex items-center justify-center text-white shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+      </span>
+      <span class="font-bold text-xl tracking-tight">RelayVoice</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+      <a href="overview.html" class="text-[#0B192C] font-semibold">Overview</a>
+      <a href="dashboard.html" class="hover:text-[#0B192C] transition">Workspace</a>
+      <a href="operator.html" class="hover:text-[#0B192C] transition">Operator Console</a>
+      <a href="analytics.html" class="hover:text-[#0B192C] transition">Telemetry</a>
+      <a href="settings.html" class="hover:text-[#0B192C] transition">Guardrails</a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a href="index.html" class="px-4 py-2 rounded-full text-sm font-semibold text-slate-600 hover:text-[#0B192C] hover:bg-slate-100 transition">
+        Log In
+      </a>
+      <a href="signup.html" class="hidden sm:inline-block px-5 py-2.5 rounded-full bg-white text-[#0B192C] border border-slate-300 hover:bg-slate-50 text-sm font-semibold transition">
+        Sign Up
+      </a>
+      <a href="dashboard.html" class="px-6 py-2.5 rounded-full bg-[#0B192C] hover:bg-blue-950 text-white text-sm font-semibold transition shadow-sm">
+        Enter Workspace
+      </a>
+    </div>
+  </header>
+
+  <!-- Ice-Blue Rounded Hero Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+    <section class="bg-[#EBF2FF] rounded-[40px] px-6 sm:px-14 pt-14 pb-16 relative overflow-hidden">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7">
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#0B192C]">
+            Your smart voice sidekick with human oversight
+          </h1>
+        </div>
+        <div class="lg:col-span-5 space-y-6 lg:pt-2">
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Built on LiveKit WebRTC. Autonomous voice agents handle routine inquiries in sub-200ms latency while pausing high-risk tool executions for instant human sign-off.
+          </p>
+          <div>
+            <a href="dashboard.html" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0B192C] text-white text-sm font-semibold hover:bg-blue-950 transition shadow-md">
+              Enter Workspace
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Contextual Cards Stage -->
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        
+        <div class="lg:col-span-4 space-y-5">
+          <div class="floating-card rounded-3xl p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                </div>
+                <div>
+                  <p class="font-bold text-sm text-[#0B192C]">HITL Approval Gate</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Order #8841 • Refund $120.00</p>
+                </div>
+              </div>
+              <a href="approvals.html" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-100 flex items-center justify-center text-[#2563EB] transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="floating-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-sm">JC</div>
+                <div>
+                  <p class="font-bold text-sm">John Carter</p>
+                  <p class="text-xs text-blue-600 font-medium">Call in progress • 03:45</p>
+                </div>
+              </div>
+              <a href="voice-room.html" class="w-9 h-9 rounded-full bg-[#0B192C] text-white flex items-center justify-center shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="bg-white rounded-[36px] p-6 shadow-2xl shadow-blue-950/10 border-4 border-[#16243B] space-y-5">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span class="font-semibold text-slate-800">9:41</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2563EB] font-semibold">LiveKit v2.4</span>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold text-[#2563EB]">Hey Abhijeet!</p>
+              <p class="text-sm text-slate-500">How can your assistant help?</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+              <a href="voice-room.html" class="p-3 rounded-2xl bg-[#F3F7FD] hover:bg-blue-100 text-center transition">Voice Call</a>
+              <a href="operator.html" class="p-3 rounded-2xl bg-[#F3F7FD] hover:bg-blue-100 text-center transition">Supervise</a>
+              <a href="settings.html" class="p-3 rounded-2xl bg-[#F3F7FD] hover:bg-blue-100 text-center transition">Automate</a>
+            </div>
+            <div class="space-y-2 text-xs">
+              <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Recent Rooms</p>
+              <a href="history.html" class="block p-3 rounded-2xl bg-[#F3F7FD] hover:bg-blue-50 transition">Room #104 — Refund verified ($120)</a>
+              <a href="history.html" class="block p-3 rounded-2xl bg-[#F3F7FD] hover:bg-blue-50 transition">Room #103 — Autonomous order lookup</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-5">
+          <div class="floating-card rounded-3xl p-6 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] bg-blue-50 px-2.5 py-1 rounded-full">LiveKit Edge</span>
+              <p class="text-sm text-slate-500 mt-3">Mumbai / Pune Region</p>
+              <p class="text-2xl font-extrabold text-[#0B192C] mt-0.5">142 ms RTT</p>
+            </div>
+            <div class="w-14 h-14 rounded-full border-4 border-blue-200 flex items-center justify-center text-[#2563EB] font-bold text-xs">
+              99.9%
+            </div>
+          </div>
+
+          <div class="floating-card rounded-3xl p-5 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">All 11 Pages</p>
+            <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+              <a href="index.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Log In</a>
+              <a href="signup.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Sign Up</a>
+              <a href="dashboard.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Dashboard</a>
+              <a href="voice-room.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Voice Room</a>
+              <a href="operator.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Operator</a>
+              <a href="approvals.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Approvals</a>
+              <a href="history.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">History</a>
+              <a href="analytics.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Analytics</a>
+              <a href="profile.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Profile</a>
+              <a href="settings.html" class="px-3 py-1 rounded-full bg-blue-50 text-[#1E3A8A] hover:bg-blue-100">Settings</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operator Console — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-5">
+
+  <aside id="app-sidebar" class="w-full lg:w-64 bg-[#16243B] text-white rounded-[32px] p-5 flex flex-col justify-between shrink-0 bento-shadow"></aside>
+
+  <main class="flex-1 bg-[#F3F7FD] rounded-[36px] p-6 md:p-8 bento-shadow grid grid-cols-1 xl:grid-cols-12 gap-6 border border-white/80">
+    
+    <!-- Left 3 Cols: Active Rooms Queue -->
+    <div class="xl:col-span-3 space-y-3">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Rooms (3)</h2>
+      
+      <div class="p-4 rounded-3xl bg-white border-2 border-[#2563EB] shadow-sm space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm text-[#0B192C]">Room #104</span>
+          <span id="op-pill" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-[#2563EB] text-[10px] font-bold uppercase">Pending</span>
+        </div>
+        <p class="text-xs text-slate-600">Order #8841 • Refund $120</p>
+        <p class="text-[11px] text-slate-400 mono">Conf: 0.94 • 03:45</p>
+      </div>
+
+      <div class="p-4 rounded-3xl bg-[#E6EEF9] space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm text-[#0B192C]">Room #105</span>
+          <span class="px-2 py-0.5 rounded-full bg-white text-[#1E3A8A] text-[10px] font-bold">AI Active</span>
+        </div>
+        <p class="text-xs text-slate-500">Subscription billing FAQ</p>
+      </div>
+
+      <div class="p-4 rounded-3xl bg-[#E6EEF9] space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm text-[#0B192C]">Room #106</span>
+          <span class="px-2 py-0.5 rounded-full bg-white text-[#1E3A8A] text-[10px] font-bold">AI Active</span>
+        </div>
+        <p class="text-xs text-slate-500">Shipment tracking lookup</p>
+      </div>
+    </div>
+
+    <!-- Center 5 Cols: Live Feed & Voice Handoff -->
+    <div class="xl:col-span-5 bg-white rounded-3xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div>
+          <h1 class="font-extrabold text-lg text-[#0B192C]">Room #104 Supervision</h1>
+          <p id="op-audio-state" class="text-xs text-slate-500">Silent Monitor • Operator mic muted</p>
+        </div>
+        <button id="takeover-btn" onclick="toggleOpTakeover()" class="px-4 py-2 rounded-full bg-[#16243B] hover:bg-blue-950 text-white text-xs font-bold transition">
+          Take Over Voice
+        </button>
+      </div>
+
+      <div id="op-transcript" class="flex-1 space-y-3 overflow-y-auto text-xs max-h-80"></div>
+
+      <div class="pt-3 border-t border-slate-100 flex gap-2">
+        <input id="whisper-input" type="text" placeholder="Whisper system hint to AI agent..." onkeydown="if(event.key==='Enter') pushWhisper()"
+               class="flex-1 bg-[#F3F7FD] rounded-full px-4 py-2.5 text-xs focus:outline-none" />
+        <button onclick="pushWhisper()" class="px-4 py-2.5 rounded-full bg-[#2563EB] text-white text-xs font-bold">
+          Whisper
+        </button>
+      </div>
+    </div>
+
+    <!-- Right 4 Cols: Deep-Navy Tool Execution Inspector -->
+    <div class="xl:col-span-4 bg-[#16243B] text-white rounded-3xl p-6 flex flex-col justify-between space-y-5">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-[#2563EB] text-white text-[11px] font-bold">RPC Function Paused</span>
+          <span class="text-xs text-blue-200/70 mono">High Risk</span>
+        </div>
+        <h2 class="text-xl font-bold mono">process_refund()</h2>
+        <p class="text-xs text-blue-200/80 leading-relaxed">
+          Execution suspended by policy rule <span class="text-white">refund_over_100</span>. Approving unblocks the Python agent loop immediately.
+        </p>
+        <pre class="bg-[#1F3252] p-4 rounded-2xl text-xs text-sky-300 overflow-x-auto border border-blue-400/15">{
+  "order_id": "ORD-8841",
+  "customer_id": "USR-4920",
+  "amount": 120.00,
+  "currency": "USD",
+  "reason": "damaged_in_transit"
+}</pre>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="decideTool('approved')" class="py-3 rounded-full bg-[#38BDF8] hover:bg-sky-300 text-[#0B192C] font-bold text-xs transition">
+          Approve & Execute
+        </button>
+        <button onclick="decideTool('rejected')" class="py-3 rounded-full bg-white/10 hover:bg-rose-600 text-white font-bold text-xs transition">
+          Reject Action
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-state.js"></script>
+  <script src="sidebar.js"></script>
+  <script>
+    renderSidebar('operator');
+    function renderOp() {
+      const state = getAppState();
+      document.getElementById('op-pill').innerText = state.refundStatus;
+      document.getElementById('op-transcript').innerHTML = state.messages.map(m =>
+        `<div class="p-3.5 rounded-2xl ${m.sender === 'user' ? 'bg-[#F3F7FD]' : 'bg-[#EBF2FF]'}">
+           <strong class="block text-[11px] uppercase tracking-wider text-slate-500 mb-1">${m.sender === 'user' ? 'Caller' : 'AI Agent'}</strong>
+           ${m.text}
+         </div>`
+      ).join('');
+    }
+
+    function decideTool(decision) {
+      const state = getAppState();
+      state.refundStatus = decision;
+      state.messages.push({
+        sender: 'ai',
+        text: decision === 'approved'
+          ? 'Specialist approved your $120.00 refund for ORD-8841. Confirmation has been sent to your email.'
+          : 'A specialist reviewed the request and needs photo verification before issuing the refund.',
+        time: 'Just now'
+      });
+      saveAppState(state);
+      renderOp();
+      renderSidebar('operator');
+    }
+
+    function toggleOpTakeover() {
+      const state = getAppState();
+      state.operatorTakeover = !state.operatorTakeover;
+      saveAppState(state);
+      const btn = document.getElementById('takeover-btn');
+      btn.innerText = state.operatorTakeover ? 'Hand Back to AI' : 'Take Over Voice';
+      btn.className = state.operatorTakeover
+        ? 'px-4 py-2 rounded-full bg-[#2563EB] text-white text-xs font-bold transition'
+        : 'px-4 py-2 rounded-full bg-[#16243B] text-white text-xs font-bold transition';
+      document.getElementById('op-audio-state').innerText = state.operatorTakeover
+        ? 'LIVE AUDIO • Operator speaking directly to caller'
+        : 'Silent Monitor • Operator mic muted';
+    }
+
+    function pushWhisper() {
+      const inp = document.getElementById('whisper-input');
+      if (!inp.value.trim()) return;
+      document.getElementById('op-transcript').innerHTML +=
+        `<div class="p-3 rounded-2xl bg-blue-100 text-[#1E3A8A]">
+           <strong class="block text-[10px] uppercase tracking-wider mb-0.5">Private Whisper to AI</strong>
+           ${inp.value.trim()}
+         </div>`;
+      inp.value = '';
+    }
+    renderOp();
+  </script>
+</body>
+</html>

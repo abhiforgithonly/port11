@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights & Telemetry — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-5">
+
+  <aside id="app-sidebar" class="w-full lg:w-64 bg-[#16243B] text-white rounded-[32px] p-5 flex flex-col justify-between shrink-0 bento-shadow"></aside>
+
+  <main class="flex-1 bg-[#F3F7FD] rounded-[36px] p-6 md:p-8 bento-shadow space-y-6 border border-white/80">
+    <div>
+      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B192C]">Insights & Telemetry</h1>
+      <p class="text-xs text-slate-500 mt-1">Measure AI containment rate, human review turnaround, and WebRTC audio quality.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-blue-100">
+        <p class="text-xs text-slate-500">Total LiveKit Sessions</p>
+        <p class="text-3xl font-extrabold text-[#0B192C] mt-2">2,650</p>
+        <span class="text-[11px] font-semibold text-blue-600 mt-1 inline-block">+14.2% vs last week</span>
+      </div>
+
+      <div class="bg-[#16243B] text-white rounded-3xl p-5 shadow-sm">
+        <p class="text-xs text-blue-200/80">Autonomous AI Rate</p>
+        <p class="text-3xl font-extrabold text-[#38BDF8] mt-2">88.3%</p>
+        <span class="text-[11px] text-blue-200/70 mt-1 inline-block">2,340 calls contained</span>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-blue-100">
+        <p class="text-xs text-slate-500">Median Human Sign-Off</p>
+        <p class="text-3xl font-extrabold text-[#0B192C] mt-2">8.4s</p>
+        <span class="text-[11px] font-semibold text-blue-600 mt-1 inline-block">-1.9s faster turnaround</span>
+      </div>
+
+      <div class="bg-[#E6EEF9] rounded-3xl p-5 shadow-sm">
+        <p class="text-xs text-slate-600">Voice-to-Voice Latency</p>
+        <p class="text-3xl font-extrabold text-[#0B192C] mt-2">142ms</p>
+        <span class="text-[11px] font-semibold text-[#2563EB] mt-1 inline-block">99.94% WebRTC uptime</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-blue-100 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-base text-[#0B192C]">7-Day Resolution Split</h2>
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0B192C]"></span> AI Autonomous</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span> HITL Escalated</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-3 items-end h-44 pt-4 border-b border-slate-100 pb-3 text-center text-[11px] text-slate-500">
+          <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-4 bg-[#2563EB] rounded-t-md h-5"></div><div class="w-4 bg-[#0B192C] rounded-b-md h-24"></div><span>Mon</span></div>
+          <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-4 bg-[#2563EB] rounded-t-md h-4"></div><div class="w-4 bg-[#0B192C] rounded-b-md h-28"></div><span>Tue</span></div>
+          <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-4 bg-[#2563EB] rounded-t-md h-7"></div><div class="w-4 bg-[#0B192C] rounded-b-md h-32"></div><span>Wed</span></div>
+          <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-4 bg-[#2563EB] rounded-t-md h-5"></div><div class="w-4 bg-[#0B192C] rounded-b-md h-24"></div><span>Thu</span></div>
+          <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-4 bg-[#2563EB] rounded-t-md h-8"></div><div class="w-4 bg-[#0B192C] rounded-b-md h-32"></div><span>Fri</span></div>
+          <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-4 bg-[#2563EB] rounded-t-md h-3"></div><div class="w-4 bg-[#0B192C] rounded-b-md h-20"></div><span>Sat</span></div>
+          <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-4 bg-[#2563EB] rounded-t-md h-4"></div><div class="w-4 bg-[#0B192C] rounded-b-md h-22"></div><span>Sun</span></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-blue-100 space-y-5">
+        <h2 class="font-bold text-base text-[#0B192C]">Top HITL Escalation Triggers</h2>
+        <div class="space-y-4 text-xs">
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-semibold"><span>Refunds &gt; $100 Threshold</span><span class="mono">54%</span></div>
+            <div class="h-2.5 bg-[#E6EEF9] rounded-full overflow-hidden"><div class="h-full w-[54%] bg-[#2563EB] rounded-full"></div></div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-semibold"><span>Account Email / Ownership Change</span><span class="mono">29%</span></div>
+            <div class="h-2.5 bg-[#E6EEF9] rounded-full overflow-hidden"><div class="h-full w-[29%] bg-[#0B192C] rounded-full"></div></div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-semibold"><span>Low Intent Confidence (&lt; 0.78)</span><span class="mono">17%</span></div>
+            <div class="h-2.5 bg-[#E6EEF9] rounded-full overflow-hidden"><div class="h-full w-[17%] bg-[#38BDF8] rounded-full"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-state.js"></script>
+  <script src="sidebar.js"></script>
+  <script>renderSidebar('analytics');</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardrails & Settings — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-5">
+
+  <aside id="app-sidebar" class="w-full lg:w-64 bg-[#16243B] text-white rounded-[32px] p-5 flex flex-col justify-between shrink-0 bento-shadow"></aside>
+
+  <main class="flex-1 bg-[#F3F7FD] rounded-[36px] p-6 md:p-8 bento-shadow space-y-6 border border-white/80">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B192C]">HITL Guardrails & Policies</h1>
+        <p class="text-xs text-slate-500 mt-1">Configure mandatory human sign-off gates, confidence thresholds, and LiveKit voice persona settings.</p>
+      </div>
+      <button id="save-settings-btn" onclick="savePolicies()" class="px-6 py-2.5 rounded-full bg-[#16243B] hover:bg-blue-950 text-white text-xs font-bold transition">
+        Save Policy Configuration
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-blue-100 space-y-5">
+        <h2 class="font-bold text-base border-b border-slate-100 pb-3 text-[#0B192C]">Tool Execution Approval Matrix</h2>
+
+        <label class="flex items-center justify-between cursor-pointer">
+          <div>
+            <p class="mono text-xs font-bold text-[#0B192C]">process_refund(amount &gt; 100)</p>
+            <p class="text-xs text-slate-500 mt-0.5">Pause agent RPC loop until supervisor signs off in Operator Console.</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 accent-[#2563EB]" />
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer pt-4 border-t border-slate-100">
+          <div>
+            <p class="mono text-xs font-bold text-[#0B192C]">update_account_email()</p>
+            <p class="text-xs text-slate-500 mt-0.5">Require identity verification review before mutating user credentials.</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 accent-[#2563EB]" />
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer pt-4 border-t border-slate-100">
+          <div>
+            <p class="mono text-xs font-bold text-[#0B192C]">cancel_subscription()</p>
+            <p class="text-xs text-slate-500 mt-0.5">Notify retention specialist for optional live voice takeover.</p>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 accent-[#2563EB]" />
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer pt-4 border-t border-slate-100">
+          <div>
+            <p class="mono text-xs font-bold text-[#0B192C]">get_order_status()</p>
+            <p class="text-xs text-slate-500 mt-0.5">Read-only lookup — execute autonomously with zero delay.</p>
+          </div>
+          <input type="checkbox" class="w-5 h-5 accent-[#2563EB]" />
+        </label>
+      </div>
+
+      <div class="lg:col-span-5 space-y-6">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-blue-100 space-y-4">
+          <h2 class="font-bold text-base border-b border-slate-100 pb-3 text-[#0B192C]">Escalation Thresholds</h2>
+          
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span>Minimum Intent Confidence</span>
+              <span id="thresh-label" class="mono text-[#2563EB]">0.78</span>
+            </div>
+            <input id="thresh-slider" type="range" min="0.50" max="0.95" step="0.01" value="0.78"
+                   oninput="document.getElementById('thresh-label').innerText = this.value"
+                   class="w-full accent-[#2563EB]" />
+            <p class="text-[11px] text-slate-400">Sessions below this score automatically highlight in the Operator Queue.</p>
+          </div>
+
+          <div class="space-y-1.5 pt-2">
+            <label class="text-xs font-bold block">Approval Timeout Fallback</label>
+            <select class="w-full bg-[#F3F7FD] border border-blue-100 rounded-2xl px-3.5 py-2.5 text-xs font-medium">
+              <option>Keep user on hold with ambient audio (max 90s)</option>
+              <option>Convert to priority ticket and disconnect politely</option>
+              <option>Auto-decline tool call and inform caller</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-[#16243B] text-white rounded-3xl p-6 space-y-3">
+          <h2 class="font-bold text-sm">LiveKit Voice Pipeline</h2>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-[#1F3252] p-3 rounded-2xl">
+              <p class="text-blue-200/70 text-[10px]">STT Engine</p>
+              <p class="font-bold mt-0.5">Deepgram Nova-2</p>
+            </div>
+            <div class="bg-[#1F3252] p-3 rounded-2xl">
+              <p class="text-blue-200/70 text-[10px]">TTS Voice</p>
+              <p class="font-bold mt-0.5">Cartesia Sonic</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="demo-state.js"></script>
+  <script src="sidebar.js"></script>
+  <script>
+    renderSidebar('settings');
+    const state = getAppState();
+    document.getElementById('thresh-slider').value = state.confidenceThreshold;
+    document.getElementById('thresh-label').innerText = state.confidenceThreshold;
+
+    function savePolicies() {
+      const s = getAppState();
+      s.confidenceThreshold = parseFloat(document.getElementById('thresh-slider').value);
+      saveAppState(s);
+      const btn = document.getElementById('save-settings-btn');
+      btn.innerText = 'Configuration Saved';
+      btn.className = 'px-6 py-2.5 rounded-full bg-[#2563EB] text-white text-xs font-bold transition';
+      setTimeout(() => {
+        btn.innerText = 'Save Policy Configuration';
+        btn.className = 'px-6 py-2.5 rounded-full bg-[#16243B] hover:bg-blue-950 text-white text-xs font-bold transition';
+      }, 1800);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Voice Room — RelayVoice HITL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body class="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-5">
+
+  <aside id="app-sidebar" class="w-full lg:w-64 bg-[#16243B] text-white rounded-[32px] p-5 flex flex-col justify-between shrink-0 bento-shadow"></aside>
+
+  <main class="flex-1 bg-[#F3F7FD] rounded-[36px] p-6 md:p-8 bento-shadow flex flex-col justify-between gap-6 border border-white/80">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="px-3 py-1 rounded-full bg-[#E6EEF9] text-[#1E3A8A] text-xs font-bold">
+          WebRTC Room #104 • Encrypted Opus Audio
+        </span>
+        <h1 class="text-3xl font-extrabold text-[#0B192C] mt-2">Live Multimodal Session</h1>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-semibold bg-white px-4 py-2 rounded-full shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+        <span class="mono text-[#0B192C]">03:45</span>
+      </div>
+    </div>
+
+    <div class="max-w-xl w-full mx-auto bg-white rounded-[32px] p-8 shadow-xl shadow-blue-950/5 text-center space-y-6 border border-blue-100/80">
+      <div class="relative w-20 h-20 mx-auto pulse-ring">
+        <div id="speaker-avatar" class="w-20 h-20 rounded-full bg-[#16243B] text-white flex items-center justify-center font-bold text-lg">
+          AI
+        </div>
+      </div>
+
+      <div>
+        <h2 id="speaker-name" class="text-xl font-bold text-[#0B192C]">RelayVoice Agent</h2>
+        <p id="speaker-role" class="text-xs text-slate-500 mt-1">Listening to user audio stream</p>
+      </div>
+
+      <div id="voice-hitl-box" class="rounded-2xl p-4 text-xs flex items-center justify-between gap-3 bg-[#EBF2FF] border border-blue-200 text-[#0B192C]">
+        <span id="voice-hitl-text" class="text-left font-medium">
+          Tool <code class="font-bold text-[#2563EB]">process_refund($120)</code> is paused awaiting specialist approval.
+        </span>
+        <a href="operator.html" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#2563EB] text-white font-semibold">
+          Inspect →
+        </a>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="mic-toggle" onclick="toggleMic()" class="px-5 py-2.5 rounded-full bg-[#E6EEF9] hover:bg-blue-100 text-xs font-bold text-[#0B192C] transition">
+          Mute Microphone
+        </button>
+        <a href="dashboard.html" class="px-6 py-2.5 rounded-full bg-[#0B192C] hover:bg-blue-950 text-white text-xs font-bold transition">
+          Disconnect Room
+        </a>
+      </div>
+    </div>
+
+    <div id="voice-transcript" class="max-w-2xl w-full mx-auto bg-white rounded-3xl p-5 space-y-2.5 text-xs shadow-sm"></div>
+  </main>
+
+  <script src="demo-state.js"></script>
+  <script src="sidebar.js"></script>
+  <script>
+    renderSidebar('voice-room');
+    let isMuted = false;
+    function toggleMic() {
+      isMuted = !isMuted;
+      const btn = document.getElementById('mic-toggle');
+      btn.innerText = isMuted ? 'Unmute Microphone' : 'Mute Microphone';
+      btn.className = isMuted
+        ? 'px-5 py-2.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold transition'
+        : 'px-5 py-2.5 rounded-full bg-[#E6EEF9] hover:bg-blue-100 text-xs font-bold text-[#0B192C] transition';
+    }
+
+    function syncVoiceRoom() {
+      const state = getAppState();
+      const box = document.getElementById('voice-hitl-box');
+      const txt = document.getElementById('voice-hitl-text');
+
+      if (state.operatorTakeover) {
+        document.getElementById('speaker-avatar').innerText = 'OP';
+        document.getElementById('speaker-avatar').className = 'w-20 h-20 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-lg';
+        document.getElementById('speaker-name').innerText = 'Human Specialist (Live)';
+        document.getElementById('speaker-role').innerText = 'AI TTS muted • Direct human voice channel';
+      }
+
+      if (state.refundStatus === 'approved') {
+        box.className = 'rounded-2xl p-4 text-xs flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 text-emerald-900';
+        txt.innerHTML = 'Specialist approved <code class="font-bold">process_refund($120)</code>. Execution completed.';
+      } else if (state.refundStatus === 'rejected') {
+        box.className = 'rounded-2xl p-4 text-xs flex items-center justify-between gap-3 bg-rose-50 border border-rose-200 text-rose-900';
+        txt.innerHTML = 'Specialist declined automated refund and requested manual verification.';
+      }
+
+      document.getElementById('voice-transcript').innerHTML = state.messages.map(m =>
+        `<p><strong class="${m.sender === 'user' ? 'text-[#0B192C]' : 'text-[#2563EB]'}">${m.sender === 'user' ? 'Caller' : 'Agent'}:</strong> ${m.text}</p>`
+      ).join('');
+    }
+    syncVoiceRoom();
+  </script>
+</body>
+</html>
